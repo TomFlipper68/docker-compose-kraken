@@ -1,0 +1,16 @@
+# This file MUST be placed at the root of hypergene's code base
+services:
+  akleja:
+    volumes:
+      - /<path to app>/app/content/resources:/opt/app_resources/<app identity>
+  web:
+    volumes:
+      - /<path to app>/app/content/resources:/opt/app_resources/<app identity>
+  core:
+    volumes:
+      - /<path to app>/app/content/resources:/opt/app_resources/<app identity>
+# ------ Uncomment if running taskserver -------------
+#   taskserver:
+#     volumes:
+#       - /<path to app>/app/content/resources:/opt/app_resources/<app identity>
+#-----------------------------------------------------

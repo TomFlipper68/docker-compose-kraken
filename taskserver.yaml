@@ -1,0 +1,15 @@
+services:
+  taskserver:
+    image: harbor.dev-k8s.hypergene.se/hypergene/taskserver:${IMAGE_LABEL}
+    volumes:
+      - ./local_extensions:/opt/hypergene/local_extensions
+      - ./app_resources:/opt/app_resources
+    deploy:
+      restart_policy:
+        condition: on-failure
+        max_attempts: 10
+    #command: '--uri eos://core:1480 --log-level debug --local-extension /opt/hypergene/local_extension'
+    #command: '--uri eos://core:1480 --log-level debug'
+    command: '--uri eos://core:1480 --log-level debug --application-resources /opt/app_resources'
+    depends_on:
+      - core

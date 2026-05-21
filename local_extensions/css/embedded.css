@@ -1,0 +1,126 @@
+#portal-navigation > .category-bar-menu:after {
+    content: '';
+    flex-shrink: 0;
+    width: 70px;
+    height: 59px;
+    margin-left: auto;
+    margin-right: 20px;
+    margin-top: -10px;
+    background-image: url(/cimg.php?img=pwc_menu_logo.png);
+    background-size: 70px 59px;
+    background-repeat: no-repeat;
+}
+
+.login > .login__content > .login__form__magiclink {
+    position: relative;
+}
+
+.login > .login__content > .login__form__magiclink > .login__form__logo {
+    width: 190px;
+    min-width: 190px;
+    align-self: flex-end;
+    margin-right: 25px;
+}
+
+.login > .login__content > .login__form__magiclink:before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    width: 70px;
+    height: 53px;
+    background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg width='140px' height='106px' viewBox='0 0 140 106' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3C!-- Generator: Sketch 47.1 (45422) - http://www.bohemiancoding.com/sketch --%3E%3Ctitle%3EPwC_fl_c%3C/title%3E%3Cdefs%3E%3Cpolygon id='path-1' points='0.0295774648 0.0490740741 0.0295774648 38.7390741 77.8814085 38.7390741 77.8814085 0.0490740741'%3E%3C/polygon%3E%3C/defs%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='none' fill-rule='evenodd'%3E%3Cg id='PwC_fl_c'%3E%3Cpath d='M94.6178169,70.1538426 C90.1205634,70.8767037 87.8214085,74.1838056 87.8214085,80.0035 C87.8214085,85.8590185 90.8841549,89.7751296 95.5795775,89.7751296 C97.7643662,89.7751296 99.749507,89.0522685 103.922394,87.014713 L103.922394,91.7513426 C98.9139437,94.0381944 95.9655634,94.7458426 91.9307042,94.7458426 C87.5616197,94.7458426 84.4880282,93.5906389 81.9778873,91.0441852 C79.4056338,88.4825185 78.1190141,85.0988611 78.1190141,81.3319352 C78.1190141,72.9510648 84.3514789,67.2805556 93.4549296,67.2805556 C99.5010563,67.2805556 103.659648,70.0306667 103.659648,74.069463 C103.659648,76.6698981 101.724296,78.4591389 98.8523239,78.4591389 C97.3783803,78.4591389 96.1671831,78.0748889 94.6178169,77.179287 L94.6178169,70.1538426' id='Fill-1' fill='%23000101'%3E%3C/path%3E%3Cg id='Group-5' transform='translate(0.000000, 67.231481)'%3E%3Cmask id='mask-2' fill='white'%3E%3Cuse xlink:href='%23path-1'%3E%3C/use%3E%3C/mask%3E%3Cg id='Clip-3'%3E%3C/g%3E%3Cpath d='M72.4248592,14.1004537 C76.4572535,9.03993519 77.8814085,6.99943519 77.8814085,4.51481481 C77.8814085,2.04099074 75.9085915,0.0490740741 73.2732394,0.0490740741 C71.6499296,0.0490740741 70.1888028,0.812175926 69.475493,1.60521296 L69.475493,11.9132222 L62.8683803,20.6763796 L62.8683803,0.697342593 L56.5871127,0.697342593 L46.1452817,17.9306852 L46.1452817,0.697342593 L42.5358451,0.697342593 L33.0572535,2.99793519 L33.0572535,5.40992593 L38.2273944,5.93207407 L38.2273944,27.0668056 L44.9104225,27.0668056 L54.9253521,10.6819537 L54.9253521,27.0668056 L62.2438028,27.0668056 L72.4248592,14.1004537' id='Fill-2' fill='%23000101' mask='url(%23mask-2)'%3E%3C/path%3E%3Cpath d='M13.0988732,35.3613056 L17.4324648,36.3207037 L17.4329577,38.7685185 L0.432323944,38.7685185 L0.432323944,36.3207037 L4.30647887,35.3613056 L4.30647887,5.79515741 L0,5.79515741 L0,3.2595 L10.4004225,0.114833333 L13.0988732,0.114833333 L13.0988732,3.64522222 C17.9697887,0.760157407 19.6433803,0.249296296 22.1416901,0.249296296 C27.9117606,0.249296296 32.1704225,5.54684259 32.1704225,12.8819444 C32.1704225,21.3619444 26.4876056,27.0668056 17.5335211,27.0668056 C16.5209859,27.0668056 14.8360563,27.005463 13.0988732,26.806713 L13.0988732,35.3613056 Z M13.0988732,23.8127037 C13.8107042,23.8460741 14.1222535,23.8460741 14.571831,23.8460741 C19.9554225,23.8460741 22.8407042,20.5051111 22.8407042,14.1004537 C22.8407042,8.67825926 20.4799296,5.79515741 16.1221831,5.79515741 C15.3970423,5.79515741 14.6354225,5.883 13.0988732,6.06899074 L13.0988732,23.8127037 L13.0988732,23.8127037 Z' id='Fill-4' fill='%23000101' mask='url(%23mask-2)'%3E%3C/path%3E%3C/g%3E%3Cpolygon id='Fill-6' fill='%23CD4A8A' points='133.133099 45.754213 139.735775 45.754213 139.735775 32.8025833 133.133099 32.8025833'%3E%3C/polygon%3E%3Cpolygon id='Fill-7' fill='%23E99A6E' points='114.862606 13.3633611 119.968662 13.3633611 119.968662 5.47715741 114.862606 5.47715741'%3E%3C/polygon%3E%3Cpolygon id='Fill-8' fill='%23E57637' points='88.9093662 5.47764815 114.862606 5.47764815 114.862606 0.41762037 88.9093662 0.41762037'%3E%3C/polygon%3E%3Cpolyline id='Fill-9' fill='%23DB522D' points='88.9093662 32.8025833 88.9093662 5.47715741 114.862606 5.47715741 114.862606 13.3638519 88.9093662 13.3638519 88.9093662 32.8025833'%3E%3C/polyline%3E%3Cpolygon id='Fill-10' fill='%23EA9D38' points='119.968662 32.8025833 133.133099 32.8025833 133.133099 13.3638519 119.968662 13.3638519'%3E%3C/polygon%3E%3Cpolygon id='Fill-11' fill='%23D6372C' points='119.968662 45.754213 133.133099 45.754213 133.133099 32.8025833 119.968662 32.8025833'%3E%3C/polygon%3E%3Cpolygon id='Fill-12' fill='%23DF682E' points='114.862606 32.8025833 119.968662 32.8025833 119.968662 13.3638519 114.862606 13.3638519'%3E%3C/polygon%3E%3Cpolygon id='Fill-13' fill='%23C92E2B' points='114.862606 45.754213 119.968662 45.754213 119.968662 32.8025833 114.862606 32.8025833'%3E%3C/polygon%3E%3Cpolyline id='Fill-14' fill='%23D03E2B' points='114.862606 32.8025833 105.140493 32.8025833 105.140493 26.3120463 88.9093662 26.3120463 88.9093662 32.8025833 88.9093662 13.3638519 114.862606 13.3638519 114.862606 32.8025833'%3E%3C/polyline%3E%3Cpolygon id='Fill-15' fill='%23B62B2C' points='105.140493 45.754213 114.862606 45.754213 114.862606 32.8025833 105.140493 32.8025833'%3E%3C/polygon%3E%3Cpolygon id='Fill-16' fill='%23B2352C' points='88.9093662 32.8030741 105.140493 32.8030741 105.140493 26.3120463 88.9093662 26.3120463'%3E%3C/polygon%3E%3Cpolygon id='Fill-17' fill='%239A2B2A' points='88.9093662 45.754213 105.140493 45.754213 105.140493 32.8025833 88.9093662 32.8025833'%3E%3C/polygon%3E%3Cpolygon id='Fill-18' fill='%239A2B2A' points='62.883662 52.2319907 88.9093662 52.2319907 88.9093662 45.7547037 62.883662 45.7547037'%3E%3C/polygon%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 70px 53px;
+    background-repeat: no-repeat;  
+}
+body.is-embedded .eos-xtable > tbody > tr.total,
+body.is-embedded .eos-xtable > tbody > tr.total > td,
+body.is-embedded .eos-xtable > thead > tr,
+body.is-embedded .eos-xtable > thead > tr > td,
+body.is-embedded .eos-xtable > thead > tr:hover > td,
+body.is-embedded .hg-sheet table > thead > tr > th {
+    background-color: #D6E2F0 !important;
+}
+
+body.is-embedded .eos-xtable > thead > tr > td,
+body.is-embedded .eos-xtable > tbody > tr > td,
+body.is-embedded .hg-sheet table > thead > tr > th,
+body.is-embedded .hg-sheet table > tbody > tr > td {
+    padding: 8px 10px !important;
+    font-size: 12px;
+}
+
+body.is-embedded .eos-xtable > thead > tr > td,
+body.is-embedded .hg-sheet table > thead > tr > th {
+    border: none;
+    font-weight: bold;
+}
+
+body.is-embedded .eos-xtable > tbody > tr > td,
+body.is-embedded .hg-sheet table > tbody > tr > td {
+    border: none;
+    border-bottom: 1px solid #EBEBEB;
+}
+
+body.is-embedded .eos-xtable > tbody > tr > td:first-child:before {
+    content: "";
+    left: 0;
+    margin-top: -8px;
+    height: 100%;
+    width: 40px;
+    background-color: red;
+    border-right: 1px solid #FFFFFF;
+}
+
+body.is-embedded .eos-xtable > tbody > tr > td > img.arrow {
+    margin: 0 10px;
+}
+
+body.is-embedded .hg-sheet table > thead > tr > th > .tools {
+    position: static;
+}
+
+body.is-embedded .viewtitle,
+body.is-embedded .hg-viewheader {
+    margin-bottom: 20px;
+}
+
+body.is-embedded .viewtitle h2#viewtitletext,
+body.is-embedded .hg-viewheader > h2 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+body.is-embedded .hg-reportview > .report-header > .report-header__tabs {
+    background-color: transparent;
+    border: none;
+}
+
+body.is-embedded .report-main > .hg-report-tabbedregionview .report-tabs {
+    margin-bottom: 20px;
+}
+
+body.is-embedded ul.hg-tab {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #DCDCDC;
+}
+
+body.is-embedded ul.hg-tab > li {
+    height: auto !important;
+    padding: 4px 15px;
+    margin-bottom: -2px;
+    font-size: 13px;
+    border: none;
+    border-bottom: 3px solid transparent;
+}
+
+body.is-embedded ul.hg-tab > li:not(:last-child) {
+    margin-right: 15px;
+}
+
+body.is-embedded ul.hg-tab > li.active {
+    border: none;
+    border-bottom: 3px solid #405BA6;
+}

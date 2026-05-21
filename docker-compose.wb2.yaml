@@ -1,0 +1,57 @@
+# This file MUST be placed at the root of hypergene's code base
+#
+services:
+  akleja:
+    image: harbor.dev-k8s.hypergene.se/hypergene/akleja:${IMAGE_LABEL_WB2}
+    volumes:
+      - ./eosweb_wb.ini:/opt/hypergene/ini_files/eosweb.ini
+      - C:/Repos/Workforce_planning/wp/app/content/resources:/opt/app_resources/wp
+      - C:/Repos/legacy/legacy/app/content/resources:/opt/app_resources/legacy
+      - C:/Repos/Anonymisering/ano/app/content/resources:/opt/app_resources/ano
+
+  web:
+    image: harbor.dev-k8s.hypergene.se/hypergene/web:${IMAGE_LABEL_WB2}
+    volumes:
+      - ./eosweb_wb.ini:/opt/hypergene/ini_files/eosweb.ini
+      - C:/Repos/Workforce_planning/wp/app/content/resources:/opt/app_resources/wp
+      - C:/Repos/legacy/legacy/app/content/resources:/opt/app_resources/legacy
+      - C:/Repos/Anonymisering/ano/app/content/resources:/opt/app_resources/ano
+
+
+  transcoder:
+    image: harbor.dev-k8s.hypergene.se/hypergene/imageserver:${IMAGE_LABEL_WB2}
+
+  core:
+    image: harbor.dev-k8s.hypergene.se/hypergene/core:${IMAGE_LABEL_WB2}
+    volumes:
+      - ./eoscore_wb2.ini:/opt/hypergene/eoscore.ini
+      - C:/Repos/Workforce_planning/wp/app/content/resources:/opt/app_resources/wp
+      - C:/Repos/legacy/legacy/app/content/resources:/opt/app_resources/legacy
+      - C:/Repos/Anonymisering/ano/app/content/resources:/opt/app_resources/ano
+
+  webserver:
+    image: harbor.dev-k8s.hypergene.se/hypergene/webserver:${IMAGE_LABEL_WB2}
+    environment:
+      NGINX_CSP_REPORT_ONLY_COMMENT: ''
+
+  workflow:
+    image: harbor.dev-k8s.hypergene.se/hypergene/workflow:${IMAGE_LABEL_WB2}
+    volumes:
+      - ./eoscore_wb2.ini:/opt/hypergene/eoscore.ini
+
+  appmanager:
+    image: harbor.dev-k8s.hypergene.se/hypergene/appmanager:${IMAGE_LABEL_WB2}
+
+  taskserver:
+    image: harbor.dev-k8s.hypergene.se/hypergene/taskserver:${IMAGE_LABEL_WB2}
+    volumes:
+      - ./local_extensions:/opt/hypergene/local_extensions
+      - ./app_resources:/opt/app_resources
+      - C:/Repos/Workforce_planning/wp/app/content/resources:/opt/app_resources/wp
+    deploy:
+      restart_policy:
+        condition: on-failure
+        max_attempts: 10
+    command: '--uri eos://core:1480 --log-level debug --application-resources /opt/app_resources'
+    depends_on:
+      - core

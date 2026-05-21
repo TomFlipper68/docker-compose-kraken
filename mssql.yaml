@@ -1,0 +1,25 @@
+volumes:
+  mssql-data:
+services:
+  core:
+    environment:
+      WAIT_FOR_MSSQL: 1
+    depends_on:
+      - mssql
+  workflow:
+    environment:
+      WAIT_FOR_MSSQL: 1
+    depends_on:
+      - mssql
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    user: root
+    environment:
+      ACCEPT_EULA: Y
+      SA_PASSWORD: s3crEtpassword
+      MSSQL_COLLATION: Finnish_Swedish_CI_AS
+    volumes:
+      - mssql-data:/var/opt/mssql/data
+      - ./mssql_import:/import
+    ports:
+      - "1433:1433"

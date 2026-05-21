@@ -1,0 +1,10 @@
+# This file MUST be placed at the root of hypergene's code base
+# Used for setting Hypergene Code in debug mode
+services:
+  core:
+    ports:
+      - "3001:3001"
+    environment:
+    - HG_DEBUG_CORE=1
+    - HG_DEBUG_CORE_ADDRESS=0.0.0.0
+    - HG_DEBUG_CORE_PORT=3001

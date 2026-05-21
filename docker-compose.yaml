@@ -1,0 +1,88 @@
+# This file MUST be placed at the root of hypergene's code base
+services:
+
+  akleja:
+    image: harbor.dev-k8s.hypergene.se/hypergene/akleja:${IMAGE_LABEL}
+    volumes:
+      - ./eosweb.ini:/opt/hypergene/ini_files/eosweb.ini
+      - ./local_extensions:/opt/hypergene/local_extensions
+      - ./app_resources:/opt/app_resources
+    expose:
+      - "8000:8000"
+      - "3000:3000"
+    environment:
+      NUM_WORKERS: 1  # only used when HG_DEV is not 1
+      HG_DEV: 1
+      SERVER_TIMEOUT: 300
+      MAX_REQUESTS: 100
+
+  web:
+    image: harbor.dev-k8s.hypergene.se/hypergene/web:${IMAGE_LABEL}
+    volumes:
+      - ./eosweb.ini:/opt/hypergene/ini_files/eosweb.ini
+      - ./local_extensions:/opt/hypergene/local_extensions
+      - ./app_resources:/opt/app_resources
+    environment:
+      PHP_FCGI_CHILDREN: 4
+      PHP_MAX_EXECUTION_TIME: 300
+      PHP_MEMORY_LIMIT: 128
+
+  transcoder:
+    image: harbor.dev-k8s.hypergene.se/hypergene/imageserver:${IMAGE_LABEL}
+    environment:
+      HG_PORT: "1489"
+
+  core:
+    image: harbor.dev-k8s.hypergene.se/hypergene/core:${IMAGE_LABEL}
+    volumes:
+      - ./eoscore.ini:/opt/hypergene/eoscore.ini
+      - ./local_extensions:/opt/hypergene/local_extensions
+      - ./app_resources:/opt/app_resources
+    ports:
+      - "1480:1480"  # expose 1480 to allow eossh connections
+      - "1500:1500"  # coreserver
+      - "2159:2159"  # gdbserver
+      - "3001:3001"  # debugpy
+
+  webserver:
+    image: harbor.dev-k8s.hypergene.se/hypergene/webserver:${IMAGE_LABEL}
+    volumes:
+      - ./certs/tls.crt:/etc/nginx/ssl/certs/tls.crt
+      - ./certs/tls.key:/etc/nginx/ssl/certs/tls.key
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # NGINX_APP_ROOT:
+      # if eosweb.ini enable_app_root_profile is true:
+      #   a pipe separated string of profiles to be used as app root
+      #   e.g. hypergene|master|hypergene2|docker_core_explicit
+      # else:
+      #   the mount path segment before hg2
+      #   e.g. "mountpath=/hypergene/hg2/" => "NGINX_APP_ROOT: hypergene"
+      #   Note: the value must be set and may not be an emoty string
+      NGINX_APP_ROOT: hypergene
+      # NGINX_APP_ROOT_DEFAULT is used for redirect requests that does
+      # not match any app-root-prefix.
+      # I.e. "https://localhost" => 302, location https://localhost/<NGINX_APP_ROOT_DEFAULT>
+      NGINX_APP_ROOT_DEFAULT: hypergene
+      HG_TRACER_PROXY_PASS: ""
+      CLIENT_MAX_BODY_SIZE: 10
+      NGINX_STATIC_FILES: html|css|js|png|gif|bmp|jpg|jpeg|svg|tif|txt
+      WEB_LOCAL_EXTENSION_DIR: /opt/hypergene/local_extensions  # should match path in web and webserver container
+      NGINX_MAX_TIMEOUT: 300
+      # space separated list of additional sources to be added to csp default src
+      # If set, must start with leading space
+      NGINX_ADDITIONAL_CSP_DEFAULT_SRC: ""
+
+  workflow:
+    image: harbor.dev-k8s.hypergene.se/hypergene/workflow:${IMAGE_LABEL}
+    volumes:
+      - ./eoscore.ini:/opt/hypergene/eoscore.ini
+  appmanager:
+    image: harbor.dev-k8s.hypergene.se/hypergene/appmanager:${IMAGE_LABEL}
+    volumes:
+      - ./app_resources:/app_resources
+      - ./app_import:/app_import
+    profiles:
+      - donotstart

@@ -1,0 +1,116 @@
+#!/bin/bash
+
+#
+# Script for importing a .bak database backup file.
+#
+#
+# Usage:
+# ======
+#   importdb <path-to-bak-file> <import as database name>
+#
+# Example:
+# ========
+#   importdb /mssql/dbtemplates/development_test_template_182.bak  dev_182
+#
+#   Now you have imported the backup into your mssql server with the database
+#   name "dev_182"
+#
+#
+# About the script
+# ================
+# This scripts assumes two items in the .bak file named
+#  - "eos_db_template_Data"
+#  - "eos_db_template_Log"
+#
+# To the content of a backup file, use this command:
+#  /opt/mssql-tools/bin/sqlcmd \
+#      -l 5 \
+#      -S localhost \
+#      -U sa \
+#      -P s3crEtpassword \
+#      -Q "RESTORE FILELISTONLY FROM DISK = '/path/to/backupfile.bak'"
+
+
+BKP_FILE_PATH=$1
+
+TARGET_DB_NAME=${2}
+TARGET_MDF_PATH=/var/opt/mssql/data/${2}.mdf
+TARGET_LDF_PATH=/var/opt/mssql/data/${2}.ldf
+TARGET_NDF_FACT_PATH=/var/opt/mssql/data/${2}_fact.ndf
+TARGET_NDF_STAGE_PATH=/var/opt/mssql/data/${2}_stage.ndf
+
+IMPORT_FACT_AND_STAGE=0
+
+function printhelp () {
+    echo ""
+    echo "Import a database from a .bak file"
+    echo ""
+    echo "Usage:"
+    echo "  importdb <path-to-bak-file> <import as database name>"
+    echo ""
+    echo "Example:"
+    echo "  importdb /mssql/dbtemplates/development_test_template_182.bak  dev_182"
+    echo ""
+}
+
+if [ -z "$1" ] || [ -z "$2" ]; then
+    printhelp
+    exit 1
+fi
+
+if [ -f $TARGET_MDF_PATH ]; then
+    echo "Target path already exists: '${TARGET_MDF_PATH}'"
+    echo "Aborting"
+    exit 1
+fi
+
+echo "If the database backup is a hk backup it contains hypergene_fact and hypergene_fact data-files."
+echo "Is the database from hk? (no|[yes])"
+read input
+if  [ ! -z "$input" ] && [ "$input" == "yes" ]; then
+    IMPORT_FACT_AND_STAGE=1
+    echo "Will move fact and stage files"
+fi
+
+echo ""
+echo "This will import the backup '${1}' into your database as '${2}'"
+if [ "$IMPORT_FACT_AND_STAGE" == 1 ]; then
+    echo "Backup will be treated as a hk backup"
+fi
+echo ""
+echo "Do you want to continue? (yes|[no])"
+read input
+
+if  [ ! -z "$input" ] && [ "$input" != "yes" ]; then
+    echo "Aborting"
+    exit 1
+fi
+
+QUERY="RESTORE DATABASE ${TARGET_DB_NAME} FROM DISK = \"${BKP_FILE_PATH}\" WITH MOVE \"eos_db_template_Data\" TO \"${TARGET_MDF_PATH}\""
+if [ $IMPORT_FACT_AND_STAGE == 1 ]; then
+    QUERY="${QUERY}, MOVE \"hypergene_fact\" TO \"${TARGET_NDF_FACT_PATH}\", MOVE \"hypergene_stage\" TO \"${TARGET_NDF_STAGE_PATH}\""
+fi
+QUERY="${QUERY}, MOVE \"eos_db_template_Log\" TO \"${TARGET_LDF_PATH}\""
+
+echo "Importing database backup '${1}' to /var/opt/mssql/data/${2}"
+echo "Executing query:"
+echo $QUERY
+echo ""
+echo ""
+
+if /opt/mssql-tools18/bin/sqlcmd -C -l 5 -b -S localhost -U sa -P ${SA_PASSWORD} -Q "${QUERY}"; then
+    echo ""
+    echo "Import completed successfully"
+    echo "Wrote files"
+    echo "  ${TARGET_MDF_PATH}"
+    echo "  ${TARGET_LDF_PATH}"
+    if [ $IMPORT_FACT_AND_STAGE ]; then
+        echo "  ${TARGET_NDF_FACT_PATH}"
+        echo "  ${TARGET_NDF_STAGE_PATH}"
+    fi
+else
+    echo ""
+    echo "Import failed"
+fi
+
+echo ""
