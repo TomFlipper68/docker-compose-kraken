@@ -86,3 +86,15 @@ services:
       - ./app_import:/app_import
     profiles:
       - donotstart
+
+  taskserver:
+    image: harbor.dev-k8s.hypergene.se/hypergene/taskserver:${IMAGE_LABEL}
+    volumes:
+      - ./eoscore.ini:/opt/hypergene/eoscore.ini
+    deploy:
+      restart_policy:
+        condition: on-failure
+        max_attempts: 10
+    command: '--uri eos://core:1480 --log-level debug --application-resources /opt/app_resources'
+    depends_on:
+      - core
