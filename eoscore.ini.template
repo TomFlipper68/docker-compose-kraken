@@ -6,7 +6,6 @@ GlobalRelations=0
 WarningsLog=1
 ProtocolLog=1
 WarningsFile=stderr
-;HashedPasswords=0
 HashedPasswords=1
 EnforcePasswordPolicy=1
 AppDeveloperMode=1
@@ -17,7 +16,7 @@ Interface=0.0.0.0
 
 [Database]
 DatabaseDriver=eosdb_mssql_odbc
-Database=DRIVER={ODBC Driver 17 for SQL Server};SERVER=HYP-SRV015.Hypergene.local\SQL2019;DATABASE=DB_NAME;UID=eos_service;PWD=y3#S7qjsT8)q3k;APP=Test;
+Database=DRIVER={ODBC Driver 17 for SQL Server};SERVER=DB_SERVER;DATABASE=DB_NAME;UID=eos_service;PWD=y3#S7qjsT8)q3k;APP=Test;
 
 [Tracing]
 SamplerParam=0

@@ -14,14 +14,19 @@ up-help
     Outputs the available commands
 
 up "environment"
+    docker compose -f docker-compose.yaml -f "docker-compose.$env.yaml" up
 
 up-debug "environment"
+    docker compose -f docker-compose.yaml -f "docker-compose.$env.yaml" -f debug_core.yaml up
 
 up-silent "environment"
+    docker compose -f docker-compose.yaml -f "docker-compose.$env.yaml" up -d
 
 up-debug-silent "environment"
+    docker compose -f docker-compose.yaml -f "docker-compose.$env.yaml" -f debug_core.yaml up -d
 
 down
+    docker compose -f docker-compose.yaml -f "docker-compose.$env.yaml" down
 
 Example: up-debug-silent bp2
 
